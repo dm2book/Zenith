@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zenith | AI Anime Video Studio</title>
+    <meta
+      name="description"
+      content="Zenith creates cinematic AI anime videos from story prompts for social media creators."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #000;
+        --panel: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.14);
+        --text: #f8fafc;
+        --muted: #9ca3af;
+        --emerald: #00f5a0;
+        --electric: #00a8ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 25% 10%, rgba(0, 245, 160, 0.2), transparent 30%),
+          radial-gradient(circle at 75% 35%, rgba(0, 168, 255, 0.22), transparent 34%),
+          #000;
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: linear-gradient(to bottom, black, transparent 80%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 1;
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 56px;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        font-weight: 800;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+
+      .logo {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(0, 245, 160, 0.45);
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(0, 245, 160, 0.22), rgba(0, 168, 255, 0.16));
+        box-shadow: 0 24px 80px rgba(0, 168, 255, 0.18);
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-links a,
+      .button {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 10px 14px;
+        color: #e5e7eb;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .button.primary {
+        border-color: transparent;
+        background: #fff;
+        color: #000;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
+        gap: 32px;
+        align-items: center;
+        min-height: calc(100vh - 128px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        margin-bottom: 18px;
+        border: 1px solid rgba(0, 245, 160, 0.35);
+        border-radius: 8px;
+        background: rgba(0, 245, 160, 0.1);
+        padding: 9px 12px;
+        color: var(--emerald);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        font-size: clamp(48px, 9vw, 112px);
+        line-height: 0.92;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 56px);
+        line-height: 1;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .lead {
+        max-width: 690px;
+        margin: 24px 0 0;
+        color: #cbd5e1;
+        font-size: 18px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .glass {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        box-shadow: 0 28px 110px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(24px);
+      }
+
+      .preview {
+        padding: 18px;
+      }
+
+      .phone {
+        aspect-ratio: 9 / 16;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 52% 22%, rgba(0, 168, 255, 0.48), transparent 24%),
+          radial-gradient(circle at 64% 58%, rgba(0, 245, 160, 0.28), transparent 30%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.96));
+        padding: 22px;
+      }
+
+      .slots {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 180px;
+      }
+
+      .slot {
+        height: 54px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .page {
+        display: none;
+        margin-top: 42px;
+        padding: 32px;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      .page p {
+        max-width: 850px;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .metric {
+        padding: 18px;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 12px;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 24px;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 44px;
+        }
+
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <nav>
+        <a class="brand" href="/">
+          <span class="logo">Z</span>
+          Zenith
+        </a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="?page=terms">Terms</a>
+          <a href="?page=privacy">Privacy</a>
+        </div>
+      </nav>
+
+      <section id="home" class="hero">
+        <div>
+          <span class="eyebrow">Elite cinematic anime</span>
+          <h1>Zenith</h1>
+          <p class="lead">
+            Zenith creates cinematic AI anime videos from story prompts for social media creators, with analytics for
+            TikTok and YouTube performance.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="?page=callback">TikTok callback test</a>
+            <a class="button" href="?page=terms">Terms of Service</a>
+            <a class="button" href="?page=privacy">Privacy Policy</a>
+          </div>
+          <div class="metrics">
+            <div class="metric glass">
+              <span>TikTok</span>
+              <strong>Connection Ready</strong>
+            </div>
+            <div class="metric glass">
+              <span>YouTube</span>
+              <strong>Analytics Ready</strong>
+            </div>
+            <div class="metric glass">
+              <span>Videos</span>
+              <strong>8-Part Series</strong>
+            </div>
+          </div>
+        </div>
+        <div class="preview glass">
+          <div class="phone">
+            <div class="eyebrow">9:16 series</div>
+            <div class="slots">
+              <div class="slot"></div>
+              <div class="slot"></div>
+              <div class="slot"></div>
+              <div class="slot"></div>
+              <div class="slot"></div>
+              <div class="slot"></div>
+              <div class="slot"></div>
+              <div class="slot"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="terms" class="page glass">
+        <span class="eyebrow">Zenith</span>
+        <h2>Terms of Service</h2>
+        <p>Last updated: May 5, 2026</p>
+        <p>
+          Zenith is a web application that helps creators generate cinematic AI anime scripts, video prompts, and social
+          media analytics dashboards. By using Zenith, you agree to use the service lawfully and only with accounts and
+          content you are authorized to access.
+        </p>
+        <p>
+          Users are responsible for their story prompts, generated content, uploaded assets, connected social accounts,
+          and any content they publish or download through Zenith.
+        </p>
+        <p>
+          Zenith may connect to third-party services such as TikTok, YouTube, Stripe, AdSense, Supabase, and video
+          generation providers. Third-party data is used only to provide requested dashboard, analytics, rendering, or
+          account connection features.
+        </p>
+        <p>
+          Zenith does not guarantee uninterrupted access to external APIs. If an external connection fails, Zenith may
+          show a connection status instead of stale or estimated data.
+        </p>
+        <p>Contact: support@zenith-ai.app</p>
+      </section>
+
+      <section id="privacy" class="page glass">
+        <span class="eyebrow">Zenith</span>
+        <h2>Privacy Policy</h2>
+        <p>Last updated: May 5, 2026</p>
+        <p>
+          Zenith collects only the information needed to provide creator tools, AI video workflows, account connections,
+          and analytics dashboards.
+        </p>
+        <p>
+          When you connect TikTok, Zenith may request access to basic profile information, profile links, account
+          statistics, and public video data. This data is used to display creator analytics inside Zenith.
+        </p>
+        <p>
+          Zenith does not sell personal data. Zenith does not post to TikTok, modify TikTok content, or access private
+          TikTok data beyond the scopes approved by the user and TikTok.
+        </p>
+        <p>
+          Connected API tokens and credentials should be stored securely as environment variables or encrypted secrets.
+          Users may disconnect third-party accounts through their platform account settings.
+        </p>
+        <p>Contact: privacy@zenith-ai.app</p>
+      </section>
+
+      <section id="callback" class="page glass">
+        <span class="eyebrow">TikTok Login Kit</span>
+        <h2>TikTok callback received</h2>
+        <p>
+          This page is the redirect destination for TikTok Login Kit. In the production Zenith app, the authorization
+          code is exchanged securely server-side and then used to sync creator analytics.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const page = params.get("page");
+      const hasTikTokCode = params.has("code") || params.has("state") || params.has("error");
+      const active = hasTikTokCode ? "callback" : page || "home";
+
+      for (const id of ["terms", "privacy", "callback"]) {
+        document.getElementById(id).classList.toggle("active", active === id);
+      }
+
+      document.getElementById("home").style.display = active === "home" ? "grid" : "none";
+    </script>
+  </body>
+</html>
